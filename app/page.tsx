@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 import { useInvoice } from '@/lib/use-invoice'
 import { CURRENCIES } from '@/lib/constants'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import {
@@ -110,10 +111,11 @@ export default function Home() {
                 />
               </Field>
               <Field label="Address">
-                <Input
+                <Textarea
                   value={invoice.fromAddress}
                   onChange={(e) => update('fromAddress', e.target.value)}
                   placeholder="123 Design Ave, San Francisco"
+                  rows={2}
                 />
               </Field>
               <Field label="Phone">
@@ -147,10 +149,11 @@ export default function Home() {
                 />
               </Field>
               <Field label="Address">
-                <Input
+                <Textarea
                   value={invoice.toAddress}
                   onChange={(e) => update('toAddress', e.target.value)}
                   placeholder="456 Client St, New York"
+                  rows={2}
                 />
               </Field>
             </div>
@@ -314,12 +317,11 @@ export default function Home() {
           {/* NOTES */}
           <section className="space-y-3">
             <SectionHeader>Note</SectionHeader>
-            <textarea
+            <Textarea
               value={invoice.note}
               onChange={(e) => update('note', e.target.value)}
               placeholder="Payment terms, thank you note, or any additional details…"
               rows={3}
-              className="w-full resize-none rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2 text-[13px] text-[#111111] placeholder:text-[#BBBBBB] focus:outline-none focus:border-[#111111] transition-colors"
             />
           </section>
         </div>
